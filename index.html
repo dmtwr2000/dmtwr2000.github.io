@@ -78,7 +78,7 @@ body.secret .beams.r{animation-duration:9s}
 @keyframes roll{to{top:110vh}}
 
 /* ---------- центральна картка ---------- */
-.card{position:relative;z-index:2;width:min(100%,560px);padding:36px 26px 28px;text-align:center;border-radius:22px;
+.card{position:relative;z-index:2;width:min(100%,600px);padding:36px 26px 28px;text-align:center;border-radius:22px;
   background:rgba(12,18,28,.45);border:1px solid rgba(157,0,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 0 40px rgba(157,0,255,.08),inset 0 0 30px rgba(157,0,255,.04)}
 body.secret .card{animation:jolt var(--beat) steps(2) infinite}
@@ -156,22 +156,38 @@ body.secret .cat .eye{filter:drop-shadow(0 0 5px var(--ice))}
 .skip{position:absolute;left:-999px;top:8px;z-index:100;padding:8px 14px;border-radius:8px;background:#eef6ff;color:#050508}
 .skip:focus{left:8px}
 .copy{margin-top:18px;font-size:.75rem;color:var(--muted)}
-.cta{display:block;width:100%;max-width:420px;margin:0 auto 24px;padding:15px 18px;border:1px solid var(--lilac);border-radius:12px;cursor:pointer;
-  font:600 clamp(.78rem,3.3vw,.92rem)/1.35 'JetBrains Mono',monospace;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#8a00e6,#5a00b8);
-  box-shadow:0 0 22px rgba(157,0,255,.7),inset 0 0 14px rgba(255,255,255,.12);animation:glow 2.4s ease-in-out infinite;transition:transform .2s}
-.cta:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(157,0,255,.95),inset 0 0 14px rgba(255,255,255,.2)}
+.cta{display:block;width:100%;max-width:420px;margin:0 auto 24px;padding:15px 18px;border:1px solid #c084fc;border-radius:12px;cursor:pointer;
+  font:600 clamp(.78rem,3.3vw,.92rem)/1.35 'JetBrains Mono',monospace;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#6a00d6 0%,#9d00ff 50%,#b800c8 100%);
+  box-shadow:0 0 22px rgba(168,85,247,.55),inset 0 0 14px rgba(255,255,255,.1);transition:transform .2s,box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(192,132,252,.95),inset 0 0 14px rgba(255,255,255,.22)}
 .cta:disabled{opacity:.6;cursor:wait}
 /* блок дій: на смартфоні кнопки одна під одною, на ПК (від 600px) в один ряд */
 .actions{display:flex;flex-direction:column;gap:12px;margin:0 0 24px}
-.actions .cta{flex:1;max-width:none;margin:0}
-@media (min-width:600px){.actions{flex-direction:row}}
+.actions .cta{flex:0 0 auto;width:100%;min-width:0;max-width:none;margin:0;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;
+  padding:14px 12px;font-size:clamp(.72rem,3.4vw,.8rem);line-height:1.2;letter-spacing:.02em;white-space:nowrap;text-decoration:none}
+.actions .cta svg{flex-shrink:0;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:680px){.actions{flex-direction:row}.actions .cta{flex:1 1 0;width:auto}}
 /* кнопка підтримки Mono: смарагдовий контур, щоб відрізнятися від фіолетової кнопки заявки */
-.cta.mono{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#5dffc0;background:rgba(0,255,163,.06);
-  border-color:#00ffa3;animation:none;box-shadow:0 0 12px rgba(0,255,163,.35),inset 0 0 10px rgba(0,255,163,.1)}
+.cta.mono{color:#5dffc0;background:rgba(0,255,163,.06);
+  border-color:#00ffa3;box-shadow:0 0 22px rgba(0,255,163,.4),inset 0 0 12px rgba(0,255,163,.1)}
 .cta.mono:hover,.cta.mono:focus-visible{color:#eafff6;background:rgba(0,255,163,.14);box-shadow:0 0 30px rgba(0,255,163,.85),inset 0 0 14px rgba(0,255,163,.25)}
 .cta.mono:focus-visible{outline-color:#5dffc0}
-.cta.mono svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@keyframes glow{50%{box-shadow:0 0 38px rgba(157,0,255,.95),inset 0 0 14px rgba(255,255,255,.12)}}
+/* верхня кнопка: веселковий перелив фону + контур і світіння, що циклічно змінюють колір (червоний → фіолетовий → червоний).
+   Темний напівпрозорий шар і text-shadow тримають білий текст контрастним на будь-якому кольорі. */
+.cta.rainbow{background:linear-gradient(rgba(6,4,14,.58),rgba(6,4,14,.58)),linear-gradient(90deg,#ff2d2d,#ff8a00,#ffe600,#00e676,#00c8ff,#3d5afe,#a855f7,#ff2d2d);
+  background-size:100% 100%,400px 100%;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.6);
+  animation:rb-flow 7s linear infinite,rb-glow 7s linear infinite}
+.cta.rainbow svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+.cta.rainbow:hover{filter:brightness(1.18) saturate(1.15)}
+@keyframes rb-flow{from{background-position:0 0,0 0}to{background-position:0 0,400px 0}}
+@keyframes rb-glow{
+  0%,100%{border-color:#ff5c5c;box-shadow:0 0 22px rgba(255,45,45,.6)}
+  14%{border-color:#ffab40;box-shadow:0 0 22px rgba(255,138,0,.6)}
+  29%{border-color:#fff176;box-shadow:0 0 22px rgba(255,230,0,.55)}
+  43%{border-color:#69f0ae;box-shadow:0 0 22px rgba(0,230,118,.6)}
+  57%{border-color:#4dd8ff;box-shadow:0 0 22px rgba(0,200,255,.6)}
+  71%{border-color:#7c8cff;box-shadow:0 0 22px rgba(61,90,254,.6)}
+  86%{border-color:#c084fc;box-shadow:0 0 22px rgba(168,85,247,.6)}}
 dialog{margin:auto;width:min(92vw,460px);max-height:92svh;overflow:auto;padding:28px 22px 20px;border-radius:18px;text-align:left;color:var(--ghost);
   background:rgba(9,6,18,.96);border:1px solid rgba(157,0,255,.65);box-shadow:0 0 50px rgba(157,0,255,.35)}
 dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
@@ -225,7 +241,10 @@ form .cta{max-width:none;margin:22px 0 0}
   </div>
   <p class="done" id="done">// ПРОТОКОЛ АКТИВОВАНО</p>
   <div class="actions">
-  <button type="button" class="cta" id="cta" aria-haspopup="dialog" aria-controls="join" aria-label="ЗАПИТ НА ЕВАКУАЦІЮ // ПРИЄДНАТИСЯ — відкрити форму заявки">ЗАПИТ НА ЕВАКУАЦІЮ // ПРИЄДНАТИСЯ</button>
+  <button type="button" class="cta rainbow" id="cta" aria-haspopup="dialog" aria-controls="join" aria-label="ЗАПИТ НА ЕВАКУАЦІЮ — відкрити форму, щоб приєднатися">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>
+    <span>ЗАПИТ НА ЕВАКУАЦІЮ</span>
+  </button>
   <!-- ===== ПІДТРИМКА: посилання на банку Monobank (змінити href за потреби) ===== -->
   <a class="cta mono" href="https://send.monobank.ua/jar/7TZjtVcaVy" target="_blank" rel="noopener noreferrer" aria-label="ПІДТРИМАТИ ПРОЄКТ // MONO — відкрити банку Monobank у новій вкладці">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
@@ -251,14 +270,14 @@ form .cta{max-width:none;margin:22px 0 0}
 </div>
 
 <!-- ===== ФОРМА ЗАЯВОК (завжди присутня в DOM; <dialog> лише показує її як модальне вікно) =====
-     1) Formspree: зареєструйся на formspree.io, створи форму та встав свій ID замість YOUR_FORM_ID в action нижче.
-     2) Web3Forms: action="https://api.web3forms.com/submit" і додай у форму <input type="hidden" name="access_key" value="ТВІЙ_КЛЮЧ">.
-     3) Telegram-бот: токен бота не можна класти в код сторінки. Підключи бота в налаштуваннях Formspree або Web3Forms
-        (інтеграція чи webhook), а посилання на бота (https://t.me/ТВІЙ_БОТ) за потреби додай у абзац class="note" нижче. -->
+     Підключено Web3Forms. ЗМІНИТИ: ключ у прихованому полі access_key (його видає web3forms.com) і тему листа в полі subject.
+     Відправка йде через fetch (скрипт нижче), сторінка не перезавантажується. -->
 <dialog id="join" aria-labelledby="j-h">
   <button type="button" class="x" id="x" aria-label="Закрити форму">✕</button>
   <h2 id="j-h">// ЗАПИТ НА ЕВАКУАЦІЮ</h2>
-  <form id="lead" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+  <form id="lead" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="c6d28435-cb73-4562-90fc-180531fd98ba">
+    <input type="hidden" name="subject" value="Нова заявка на евакуацію — elfk.it">
     <label for="f-name">Ім'я або позивний</label>
     <input id="f-name" type="text" name="name" required maxlength="60" autocomplete="nickname" aria-label="Ім'я або позивний">
     <label for="f-contact">Контакт для зв'язку (Telegram @username або телефон)</label>
@@ -365,7 +384,7 @@ function spawnCat(){
 }
 
 /* ======================= ФОРМА ЗАЯВОК (AJAX) =======================
-   Свій ID Formspree / ключ Web3Forms встав в action форми <form id="lead"> (див. коментар біля <dialog>). */
+   Web3Forms: ключ access_key і тема листа лежать у прихованих полях форми <form id="lead">. */
 const dlg = $('join'), form = $('lead'), st = $('st');
 $('cta').addEventListener('click', () => { st.textContent = ''; st.className = 'st'; dlg.showModal(); });
 $('x').addEventListener('click', () => dlg.close());
@@ -376,11 +395,11 @@ dlg.addEventListener('click', e => {                                   // клі
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const btn = form.querySelector('[type=submit]'), say = (t, c) => { st.textContent = t; st.className = 'st ' + (c || ''); };
-  if (form.action.includes('YOUR_FORM_ID')) return say('// ФОРМА НЕ ПІДКЛЮЧЕНА: встав свій ID в action', 'err');
   btn.disabled = true; say('// ПЕРЕДАЧА СИГНАЛУ...');
   try {
     const r = await fetch(form.action, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
-    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();                                          // Web3Forms відповідає JSON: {success: true/false}
+    if (!r.ok || !d.success) throw new Error(d.message || r.status);
     form.reset(); say("// СИГНАЛ ПРИЙНЯТО. ОЧІКУЙ НА ЗВ'ЯЗОК.", 'ok');
   } catch (err) { say('// ЗБІЙ ПЕРЕДАЧІ. СПРОБУЙ ЩЕ РАЗ.', 'err'); }
   btn.disabled = false;
