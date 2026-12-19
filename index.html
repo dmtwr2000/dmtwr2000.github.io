@@ -240,6 +240,14 @@ main>section+section{margin-top:30px;padding:22px 18px;border:1px solid rgba(157
 #donors .sec{text-shadow:0 0 12px rgba(255,213,74,.55)}
 .more[hidden]{display:none}
 .avatar picture{display:contents}
+.secret{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:61;min-height:44px;padding:10px 18px;border:1px solid #ff6fae;border-radius:999px;
+  background:rgba(20,6,18,.88);color:#ffc2dd;font:600 .8rem 'JetBrains Mono',monospace;cursor:pointer;box-shadow:0 0 18px rgba(255,111,174,.45);animation:secin .6s cubic-bezier(.2,1.4,.4,1) both}
+.secret[hidden]{display:none}
+.secret i{margin-left:6px;padding:1px 6px;border:1px solid currentColor;border-radius:6px;font-size:.7rem;font-style:normal}
+@keyframes secin{from{transform:translate(-50%,80px);opacity:0}}
+.age{margin-left:8px;padding:2px 8px;border:1px solid #ff6fae;border-radius:8px;color:#ffc2dd;font:600 .75rem 'JetBrains Mono',monospace;vertical-align:middle}
+#secret-dlg img{display:block;width:100%;max-height:55vh;margin:14px 0;object-fit:contain;border:1px solid rgba(157,0,255,.5);border-radius:12px;background:#05050a}
+#secret-dlg .cta{max-width:none;margin:0;text-align:center;text-decoration:none}
 #cd{position:fixed;inset:0;z-index:170;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:radial-gradient(circle,rgba(5,5,8,.55),rgba(5,5,8,.12) 70%)}
 #cd[hidden]{display:none}
 #cd b{font:700 clamp(5rem,26vw,11rem)/1 'Unbounded',sans-serif;color:#fff;text-shadow:0 0 30px #9d00ff,0 0 80px #9d00ff}
@@ -451,6 +459,17 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
   <ol class="list" id="d-full" aria-label="Повний список донаторів"></ol>
 </dialog>
 
+<!-- ===== РОФЛ-ПАСХАЛКА: кнопка з'являється внизу, коли ельф-котика ввімкнули, а потім вимкнули.
+     ЗМІНИТИ: картинку (файл secret.jpg поруч з index.html, або SECRET_IMG у скрипті) і посилання кнопки «Перейти» (href у #secret-go;
+     якщо там "#", скрипт візьме посилання з іконки OnlyFans, коли ти його вставиш). ===== -->
+<button type="button" class="secret" id="secret-btn" aria-haspopup="dialog" aria-controls="secret-dlg" hidden>хтиві тваринки <i>18+</i></button>
+<dialog id="secret-dlg" aria-labelledby="sec-h">
+  <button type="button" class="x" id="xs" aria-label="Закрити">✕</button>
+  <h2 id="sec-h">// ХТИВІ ТВАРИНКИ <span class="age">18+</span></h2>
+  <img id="secret-img" alt="Секретна картинка" decoding="async">
+  <a class="cta" id="secret-go" href="#" target="_blank" rel="noopener noreferrer" aria-label="Перейти (мені 18+) — відкрити у новій вкладці">Перейти (мені 18+)</a>
+</dialog>
+
 <!-- ===== ПАСХАЛКА: котик. Натисни — секретний режим + музика ===== -->
 <button class="cat" id="cat" aria-label="Ельф-котик: секретний режим" aria-pressed="false">
   <span class="tip" id="tip" aria-hidden="true">не чіпай...</span>
@@ -540,14 +559,23 @@ let introDone = false, hatched = false, purred = false,
    Файл підвантажується лише в момент звуку (після дотику/кліку), тож на старті сторінки немає жодних запитів.
    PURR_SECONDS — скільки секунд грати (остання секунда плавно затухає). PURR_URL = '' — інтро без звуку. */
 const PURR_URL = 'purr.mp3', PURR_SECONDS = 5;
+/* ГОЛОСОВЕ ПРИВІТАННЯ: запиши свій голос (напр. «Twaryna вітає вас на порталі ельф-кіт», 2–4 с) і поклади файл greeting.mp3
+   поруч з index.html. Звучить разом із муркотінням у момент входу на сайт (муркотіння тихішає вдвічі, щоб було чути голос).
+   GREET_URL = '' — без привітання. */
+const GREET_URL = 'greeting.mp3';
+let greeted = false;
 function purr(){
   if (purred) return; purred = true;
+  if (GREET_URL && !greeted){
+    greeted = true;
+    try { const g = new Audio(GREET_URL); g.volume = vol; g.play().catch(() => { greeted = false; }); } catch (e) {}
+  }
   if (!PURR_URL) return;
   try {
-    const a = new Audio(PURR_URL); a.volume = vol;
+    const v0 = vol * (GREET_URL ? .5 : 1), a = new Audio(PURR_URL); a.volume = v0;
     a.play().catch(() => { purred = false; });                    // заблоковано (iOS) або файлу немає — наступний дотик спробує ще раз
     setTimeout(() => {                                            // плавне затухання наприкінці
-      const f = setInterval(() => { a.volume = Math.max(0, a.volume - vol / 10); if (a.volume <= 0){ clearInterval(f); a.pause(); } }, 100);
+      const f = setInterval(() => { a.volume = Math.max(0, a.volume - v0 / 10); if (a.volume <= 0){ clearInterval(f); a.pause(); } }, 100);
     }, (PURR_SECONDS - 1) * 1000);
   } catch (e) { purred = false; }
 }
@@ -573,6 +601,19 @@ function catSound(){
   if (!MEOW_URL) return;
   try { if (!meowA) meowA = new Audio(MEOW_URL); meowA.currentTime = 0; meowA.volume = vol; meowA.play().catch(() => {}); } catch (e) {}
 }
+/* ЗВУК ВИМКНЕННЯ: коротке муркотіння — кіт заспокоївся (нявкання при вмиканні, мур при вимкненні).
+   За замовчуванням бере початок purr.mp3 на OFF_SECONDS секунд, останні 0,4 с затихає.
+   Свій звук: поклади файл і впиши його в OFF_URL; OFF_URL = '' — без звуку. */
+const OFF_URL = 'purr.mp3', OFF_SECONDS = 1.3;
+function offSound(){
+  if (!OFF_URL) return;
+  try {
+    const a = new Audio(OFF_URL); a.volume = vol; a.play().catch(() => {});
+    setTimeout(() => {
+      const f = setInterval(() => { a.volume = Math.max(0, a.volume - vol / 8); if (a.volume <= 0){ clearInterval(f); a.pause(); } }, 50);
+    }, (OFF_SECONDS - .4) * 1000);
+  } catch (e) {}
+}
 setTimeout(() => {                                                // підказка поверх котика: після інтро й потім кожні 16 с
   const hint = () => { if (!on){ cat.classList.add('hint'); setTimeout(() => cat.classList.remove('hint'), 3200); } };
   hint(); setInterval(hint, 16000);
@@ -584,9 +625,8 @@ cat.addEventListener('click', () => {
   document.body.classList.toggle('secret', on);
   cat.setAttribute('aria-pressed', on);
   tip.textContent = on ? 'ще раз — вимкнути' : 'не чіпай...';
-  catSound();
-  if (on){ unlock(); musicT = setTimeout(() => { if (on) startMusic(); }, MUSIC_DELAY); flyTimer = setInterval(spawnElf, 650); spawnElf(); }
-  else { clearTimeout(musicT); stopMusic(); clearInterval(flyTimer); }
+  if (on){ catSound(); unlock(); musicT = setTimeout(() => { if (on) startMusic(); }, MUSIC_DELAY); flyTimer = setInterval(spawnElf, 650); spawnElf(); }
+  else { offSound(); clearTimeout(musicT); stopMusic(); clearInterval(flyTimer); sbtn.hidden = false; }   // рофл-пасхалка з'являється
 });
 
 function spawnElf(){
@@ -712,6 +752,19 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlgTop.close();
   });
 })();
+
+/* ======================= РОФЛ-ПАСХАЛКА: «хтиві тваринки» =======================
+   Кнопка внизу з'являється після першого вимкнення ельф-котика. SECRET_IMG — картинка у вікні (підвантажується лише при відкритті). */
+const SECRET_IMG = 'secret.jpg';
+const sbtn = $('secret-btn'), sdlg = $('secret-dlg'), simg = $('secret-img'), sgo = $('secret-go'), sof = document.querySelector('.socials a[aria-label="OnlyFans"]');
+if (sof && /^https?:\/\//.test(sof.getAttribute('href') || '') && sgo.getAttribute('href') === '#') sgo.href = sof.getAttribute('href');
+simg.addEventListener('error', () => { simg.style.display = 'none'; });         // немає картинки — показуємо тільки кнопку
+sbtn.addEventListener('click', () => { if (!simg.getAttribute('src')) simg.src = SECRET_IMG; sdlg.showModal(); });
+$('xs').addEventListener('click', () => sdlg.close());
+sdlg.addEventListener('click', e => {
+  const r = sdlg.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sdlg.close();
+});
 
 /* ======================= ФОРМА ЗАЯВОК (AJAX) =======================
    Web3Forms: ключ access_key і тема листа лежать у прихованих полях форми <form id="lead">. */
