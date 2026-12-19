@@ -462,7 +462,7 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
 </dialog>
 
 <!-- ===== РОФЛ-ПАСХАЛКА: кнопка «хтивки від тваринки» лежить у підвалі сайту (під копірайтом); тут — вікно з картинкою.
-     ЗМІНИТИ: картинку (файл secret.jpg поруч з index.html, або SECRET_IMG у скрипті) і посилання кнопки «Перейти» (href у #secret-go;
+     ЗМІНИТИ: картинку (файл secret.webp поруч з index.html, або SECRET_IMG у скрипті) і посилання кнопки «Перейти» (href у #secret-go;
      якщо там "#", скрипт візьме посилання з іконки OnlyFans, коли ти його вставиш). ===== -->
 <dialog id="secret-dlg" aria-labelledby="sec-h">
   <button type="button" class="x" id="xs" aria-label="Закрити">✕</button>
@@ -757,7 +757,7 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
 /* ======================= РОФЛ-ПАСХАЛКА: «хтивки від тваринки» =======================
    Кнопка живе в підвалі сайту. SECRET_ONLY_AFTER_CAT = true — кнопка з'явиться лише після того, як ельф-котика ввімкнули й вимкнули.
    SECRET_IMG — картинка у вікні (підвантажується лише при відкритті). */
-const SECRET_IMG = 'secret.jpg', SECRET_ONLY_AFTER_CAT = true;
+const SECRET_IMG = 'secret.webp', SECRET_ONLY_AFTER_CAT = false;
 const sbtn = $('secret-btn'), sdlg = $('secret-dlg'), simg = $('secret-img'), sgo = $('secret-go'), sof = document.querySelector('.socials a[aria-label="OnlyFans"]');
 if (sof && /^https?:\/\//.test(sof.getAttribute('href') || '') && sgo.getAttribute('href') === '#') sgo.href = sof.getAttribute('href');
 if (SECRET_ONLY_AFTER_CAT) sbtn.hidden = true;
