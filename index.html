@@ -240,6 +240,15 @@ main>section+section{margin-top:30px;padding:22px 18px;border:1px solid rgba(157
 #donors .sec{text-shadow:0 0 12px rgba(255,213,74,.55)}
 .more[hidden]{display:none}
 .avatar picture{display:contents}
+.basement{margin-top:2px;text-align:center}
+.rofl{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;background:none;color:#8fa3bb;font:.75rem 'JetBrains Mono',monospace;cursor:pointer;transition:color .2s}
+.rofl[hidden]{display:none}
+.rofl span{border-bottom:1px dotted rgba(143,163,187,.5)}
+.rofl i{padding:0 4px;border:1px solid currentColor;border-radius:5px;font-size:.7rem;font-style:normal}
+.rofl:hover,.rofl:focus-visible{color:#ffc2dd}
+.age{margin-left:8px;padding:2px 8px;border:1px solid #ff6fae;border-radius:8px;color:#ffc2dd;font:600 .75rem 'JetBrains Mono',monospace;vertical-align:middle}
+#secret-dlg img{display:block;width:100%;max-height:55vh;margin:14px 0;object-fit:contain;border:1px solid rgba(157,0,255,.5);border-radius:12px;background:#05050a}
+#secret-dlg .cta{max-width:none;margin:0;text-align:center;text-decoration:none}
 #cd{position:fixed;inset:0;z-index:170;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:radial-gradient(circle,rgba(5,5,8,.55),rgba(5,5,8,.12) 70%)}
 #cd[hidden]{display:none}
 #cd b{font:700 clamp(5rem,26vw,11rem)/1 'Unbounded',sans-serif;color:#fff;text-shadow:0 0 30px #9d00ff,0 0 80px #9d00ff}
@@ -420,6 +429,7 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
     <a href="#" target="_blank" rel="noopener" aria-label="OnlyFans" title="OnlyFans"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="5.5"/><path d="M16 6v12M16 6h5M16 12h4"/></svg></a>
   </nav>
   <p class="copy">© 2026 elfk.it · twaryna LIVE</p>
+  <p class="basement"><button type="button" class="rofl" id="secret-btn" aria-haspopup="dialog" aria-controls="secret-dlg"><span>хтивки від тваринки</span> <i>18+</i></button></p>
   </footer>
 </div>
 
@@ -449,6 +459,16 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
   <button type="button" class="x" id="xt" aria-label="Закрити список">✕</button>
   <h2 id="top-h">// ТОП ДОНАТОРІВ</h2>
   <ol class="list" id="d-full" aria-label="Повний список донаторів"></ol>
+</dialog>
+
+<!-- ===== РОФЛ-ПАСХАЛКА: кнопка «хтивки від тваринки» лежить у підвалі сайту (під копірайтом); тут — вікно з картинкою.
+     ЗМІНИТИ: картинку (файл secret.jpg поруч з index.html, або SECRET_IMG у скрипті) і посилання кнопки «Перейти» (href у #secret-go;
+     якщо там "#", скрипт візьме посилання з іконки OnlyFans, коли ти його вставиш). ===== -->
+<dialog id="secret-dlg" aria-labelledby="sec-h">
+  <button type="button" class="x" id="xs" aria-label="Закрити">✕</button>
+  <h2 id="sec-h">// ХТИВКИ ВІД ТВАРИНКИ <span class="age">18+</span></h2>
+  <img id="secret-img" alt="Секретна картинка" decoding="async">
+  <a class="cta" id="secret-go" href="#" target="_blank" rel="noopener noreferrer" aria-label="Перейти (мені 18+) — відкрити у новій вкладці">Перейти (мені 18+)</a>
 </dialog>
 
 <!-- ===== ПАСХАЛКА: котик. Натисни — секретний режим + музика ===== -->
@@ -539,7 +559,7 @@ let introDone = false, hatched = false, purred = false,
 /* ЗВУК ІНТРО: поклади файл муркотіння purr.mp3 поруч з index.html (достатньо 3–5 секунд).
    Файл підвантажується лише в момент звуку (після дотику/кліку), тож на старті сторінки немає жодних запитів.
    PURR_SECONDS — скільки секунд грати (остання секунда плавно затухає). PURR_URL = '' — інтро без звуку. */
-const PURR_URL = 'purr.mp3', PURR_SECONDS = 6;
+const PURR_URL = 'purr.mp3', PURR_SECONDS = 5;
 /* ГОЛОСОВЕ ПРИВІТАННЯ: запиши свій голос (напр. «Twaryna вітає вас на порталі ельф-кіт», 2–4 с) і поклади файл greeting.mp3
    поруч з index.html. Звучить разом із муркотінням у момент входу на сайт (муркотіння тихішає вдвічі, щоб було чути голос).
    GREET_URL = '' — без привітання. */
@@ -607,7 +627,7 @@ cat.addEventListener('click', () => {
   cat.setAttribute('aria-pressed', on);
   tip.textContent = on ? 'ще раз — вимкнути' : 'не чіпай...';
   if (on){ catSound(); unlock(); musicT = setTimeout(() => { if (on) startMusic(); }, MUSIC_DELAY); flyTimer = setInterval(spawnElf, 650); spawnElf(); }
-  else { offSound(); clearTimeout(musicT); stopMusic(); clearInterval(flyTimer); }
+  else { offSound(); clearTimeout(musicT); stopMusic(); clearInterval(flyTimer); sbtn.hidden = false; }   // рофл-пасхалка з'являється
 });
 
 function spawnElf(){
@@ -733,6 +753,21 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlgTop.close();
   });
 })();
+
+/* ======================= РОФЛ-ПАСХАЛКА: «хтивки від тваринки» =======================
+   Кнопка живе в підвалі сайту. SECRET_ONLY_AFTER_CAT = true — кнопка з'явиться лише після того, як ельф-котика ввімкнули й вимкнули.
+   SECRET_IMG — картинка у вікні (підвантажується лише при відкритті). */
+const SECRET_IMG = 'secret.jpg', SECRET_ONLY_AFTER_CAT = true;
+const sbtn = $('secret-btn'), sdlg = $('secret-dlg'), simg = $('secret-img'), sgo = $('secret-go'), sof = document.querySelector('.socials a[aria-label="OnlyFans"]');
+if (sof && /^https?:\/\//.test(sof.getAttribute('href') || '') && sgo.getAttribute('href') === '#') sgo.href = sof.getAttribute('href');
+if (SECRET_ONLY_AFTER_CAT) sbtn.hidden = true;
+simg.addEventListener('error', () => { simg.style.display = 'none'; });         // немає картинки — показуємо тільки кнопку
+sbtn.addEventListener('click', () => { if (!simg.getAttribute('src')) simg.src = SECRET_IMG; sdlg.showModal(); });
+$('xs').addEventListener('click', () => sdlg.close());
+sdlg.addEventListener('click', e => {
+  const r = sdlg.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sdlg.close();
+});
 
 /* ======================= ФОРМА ЗАЯВОК (AJAX) =======================
    Web3Forms: ключ access_key і тема листа лежать у прихованих полях форми <form id="lead">. */
