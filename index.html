@@ -241,6 +241,7 @@ main>section+section{margin-top:30px;padding:22px 18px;border:1px solid rgba(157
 #donors{border-color:rgba(255,213,74,.4);background:linear-gradient(180deg,rgba(255,213,74,.07),rgba(255,255,255,.015));box-shadow:0 0 26px rgba(255,213,74,.1),inset 0 0 24px rgba(255,213,74,.04)}
 #donors .sec{text-shadow:0 0 12px rgba(255,213,74,.55)}
 .more[hidden]{display:none}
+.avatar picture{display:contents}
 .sec{margin-bottom:10px;font:700 1rem 'Unbounded',sans-serif;text-shadow:0 0 12px rgba(157,0,255,.6)}
 .lead,.empty{margin-bottom:14px;font-size:.85rem;color:var(--muted)}
 .steps,.list{list-style:none;display:grid;gap:10px}
@@ -324,7 +325,7 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
 <div class="card">
   <header>
   <!-- Аватарка: поклади файл avatar.jpg поруч з index.html -->
-  <div class="avatar"><img src="avatar.jpg" width="640" height="640" fetchpriority="high" alt="elfkit — автор twaryna LIVE: чоловік у чорній кепці з написом elfkit і чорній масці, з блакитними очима, торкається скроні пальцем"></div>
+  <div class="avatar"><picture><source type="image/avif" srcset="avatar-240.avif 240w, avatar-480.avif 480w" sizes="min(44vw,172px)"><source type="image/webp" srcset="avatar-240.webp 240w, avatar-480.webp 480w" sizes="min(44vw,172px)"><img src="avatar.jpg" width="480" height="480" fetchpriority="high" alt="elfkit — автор twaryna LIVE: чоловік у чорній кепці з написом elfkit і чорній масці, з блакитними очима, торкається скроні пальцем"></picture></div>
 
   <h1 class="glitch" data-text="twaryna LIVE">twaryna LIVE</h1>
   <p class="sub">Season 2 • Soon</p>
