@@ -520,6 +520,18 @@ try {                                  // мікророзмітка: дата �
   addEventListener('resize', size); size(); draw();
 })();
 
+/* ======================= АВАТАРКА: запасний варіант =======================
+   Якщо файли avatar-*.avif / avatar-*.webp не завантажились (не залиті в репозиторій) — підставляємо avatar.jpg. */
+(function(){
+  const im = document.querySelector('.avatar img'); if (!im) return;
+  const fix = () => {
+    const p = im.parentNode; if (p && p.tagName === 'PICTURE') p.querySelectorAll('source').forEach(x => x.remove());
+    const u = im.getAttribute('src'); im.removeAttribute('src'); im.setAttribute('src', u);
+  };
+  im.addEventListener('error', fix, {once: true});
+  if (im.complete && !im.naturalWidth) fix();
+})();
+
 /* ======================= ІНТРО: темрява → кіт «вилуплюється» → муркотіння → сайт ======================= */
 const REDUCE = matchMedia('(prefers-reduced-motion:reduce)').matches, intro = $('intro');
 let introDone = false, hatched = false, purred = false,
@@ -539,7 +551,10 @@ function purr(){
     }, (PURR_SECONDS - 1) * 1000);
   } catch (e) { purred = false; }
 }
-function endIntro(){ if (introDone) return; introDone = true; intro.classList.add('out'); setTimeout(() => intro.remove(), 1400); }
+function endIntro(){
+  if (introDone) return; introDone = true; intro.classList.add('out'); setTimeout(() => intro.remove(), 1400);
+  if (MEOW_URL && !meowA){ meowA = new Audio(MEOW_URL); meowA.preload = 'auto'; }          // заздалегідь підвантажуємо нявкання
+}
 function arm(){ if (introDone) return; purr(); endIntro(); }          // дотик / клік / клавіша: звук муркотіння (дозволений саме жестом) і зникнення інтро
 addEventListener('click', arm); addEventListener('keydown', arm);
 setTimeout(() => { const h = $('ihint'); if (h) h.hidden = false; }, 1200);
@@ -550,6 +565,14 @@ setTimeout(endIntro, 20000);                                                    
 const cat = $('cat'), tip = $('tip'), rs = document.documentElement.style,
       DONATE = (document.querySelector('.cta.mono') || {}).href || 'https://send.monobank.ua/jar/7TZjtVcaVy';   // куди редирект після фіналу
 let on = false, boomed = false, flyTimer, cx = -1, dir = -1, spin = 0, ang = 0, hue = 0, lvl = 0, kick = 0, avg = 0, last = 0;
+/* ЗВУК КЛІКУ НА ЕЛЬФ-КОТИКА: поклади файл нявкання meow.mp3 (≈1 с) поруч з index.html.
+   Музика стартує через MUSIC_DELAY мс після кліку — якраз коли закінчується нявкання. MEOW_URL = '' — без звуку. */
+const MEOW_URL = 'meow.mp3', MUSIC_DELAY = 1000;
+let musicT, meowA;
+function catSound(){
+  if (!MEOW_URL) return;
+  try { if (!meowA) meowA = new Audio(MEOW_URL); meowA.currentTime = 0; meowA.volume = vol; meowA.play().catch(() => {}); } catch (e) {}
+}
 setTimeout(() => {                                                // підказка поверх котика: після інтро й потім кожні 16 с
   const hint = () => { if (!on){ cat.classList.add('hint'); setTimeout(() => cat.classList.remove('hint'), 3200); } };
   hint(); setInterval(hint, 16000);
@@ -561,8 +584,9 @@ cat.addEventListener('click', () => {
   document.body.classList.toggle('secret', on);
   cat.setAttribute('aria-pressed', on);
   tip.textContent = on ? 'ще раз — вимкнути' : 'не чіпай...';
-  if (on){ startMusic(); flyTimer = setInterval(spawnElf, 650); spawnElf(); }
-  else { stopMusic(); clearInterval(flyTimer); }
+  catSound();
+  if (on){ unlock(); musicT = setTimeout(() => { if (on) startMusic(); }, MUSIC_DELAY); flyTimer = setInterval(spawnElf, 650); spawnElf(); }
+  else { clearTimeout(musicT); stopMusic(); clearInterval(flyTimer); }
 });
 
 function spawnElf(){
@@ -738,21 +762,28 @@ function setVol(v){
 vs.addEventListener('input', () => { const v = vs.value / 100; if (v > 0) lastVol = v; setVol(v); });
 mb.addEventListener('click', () => setVol(vol > 0 ? 0 : (lastVol || .7)));
 
-function startMusic(){
+let go = false;                                                   // true, коли настав час музиці (після затримки)
+function mkAudio(){
+  if (audio) return;
+  audio = new Audio();
+  audio.addEventListener('ended', finale);
+  audio.addEventListener('error', () => { if (on && go && !synthOn) synthStart(); });    // файлу немає → синтезатор
+  try { ac.createMediaElementSource(audio).connect(mix); } catch (e) {}
+}
+function unlock(){                                                // у жесті кліку: «будимо» звук (потрібно для iOS) і заздалегідь підвантажуємо трек
+  if (!ctxInit()) return; ac.resume().catch(() => {});
+  if (!TRACK_URL) return;
+  mkAudio(); audio.src = TRACK_URL; audio.play().catch(() => {}); audio.pause();
+}
+function startMusic(){                                            // викликається через MUSIC_DELAY після кліку
   if (!ctxInit()) return;
-  ac.resume().catch(() => {}); clearTimeout(endT);
+  go = true; ac.resume().catch(() => {}); clearTimeout(endT);
   if (!TRACK_URL) return synthStart();
-  if (!audio){
-    audio = new Audio();
-    audio.addEventListener('ended', finale);
-    audio.addEventListener('error', () => { if (on && !synthOn) synthStart(); });   // файлу немає → синтезатор
-    try { ac.createMediaElementSource(audio).connect(mix); } catch (e) {}
-  }
-  audio.src = TRACK_URL;
+  mkAudio(); if (!audio.getAttribute('src')) audio.src = TRACK_URL;
   audio.play().catch(() => { if (on && !synthOn) synthStart(); });
 }
 function stopMusic(){
-  clearTimeout(endT); clearInterval(loop); synthOn = false;
+  go = false; clearTimeout(endT); clearInterval(loop); synthOn = false;
   if (audio){ audio.pause(); audio.removeAttribute('src'); audio.load(); }
   if (ac) ac.suspend().catch(() => {});
 }
