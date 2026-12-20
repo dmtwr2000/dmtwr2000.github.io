@@ -40,7 +40,7 @@
      "inLanguage": "uk", "publisher": {"@id": "https://elfk.it/#person"}},
     {"@type": "Person", "@id": "https://elfk.it/#person", "name": "elfkit", "alternateName": "twaryna LIVE",
      "url": "https://elfk.it/", "image": "https://elfk.it/avatar.jpg", "description": "Автор проєкту twaryna LIVE.",
-     "sameAs": ["https://t.me/elfkit", "https://www.tiktok.com/@elfkit", "https://www.youtube.com/@elfkit", "https://www.instagram.com/elfkit", "https://www.twitch.tv/elfkit", "https://onlyfans.com/elfkit"]},
+     "sameAs": ["https://t.me/elfkit", "https://www.tiktok.com/@elfkit", "https://www.youtube.com/@elfkit", "https://www.instagram.com/elfkit", "https://www.twitch.tv/elfkit"]},
     {"@type": "Event", "@id": "https://elfk.it/#season-2", "name": "twaryna LIVE — Season 2",
      "description": "Season 2 проєкту twaryna LIVE: таємний протокол запущено, триває зворотний відлік.",
      "url": "https://elfk.it/", "image": "https://elfk.it/avatar.jpg", "inLanguage": "uk", "startDate": "2027-03-25T18:00:00Z",
@@ -246,6 +246,12 @@ main>section+section{margin-top:30px;padding:22px 18px;border:1px solid rgba(157
 .rofl span{border-bottom:1px dotted rgba(143,163,187,.5)}
 .rofl i{padding:0 4px;border:1px solid currentColor;border-radius:5px;font-size:.7rem;font-style:normal}
 .rofl:hover,.rofl:focus-visible{color:#ffc2dd}
+.rofl{animation:rin .7s ease both}
+@keyframes rin{from{opacity:0;transform:translateY(6px)}}
+.made{margin-top:4px;font-size:.8rem;color:var(--muted)}
+.heart{display:inline-block;color:#ff3b4e;text-shadow:0 0 10px rgba(255,59,78,.7);animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.2)}70%{transform:scale(1)}}
+.lh{position:fixed;z-index:62;font-style:normal;line-height:1;pointer-events:none;text-shadow:0 0 8px currentColor}
 .age{margin-left:8px;padding:2px 8px;border:1px solid #ff6fae;border-radius:8px;color:#ffc2dd;font:600 .75rem 'JetBrains Mono',monospace;vertical-align:middle}
 #secret-dlg img{display:block;width:100%;max-height:55vh;margin:14px 0;object-fit:contain;border:1px solid rgba(157,0,255,.5);border-radius:12px;background:#05050a}
 #secret-dlg .cta{max-width:none;margin:0;text-align:center;text-decoration:none}
@@ -426,10 +432,10 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
     <a href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
     <a href="#" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24"><path d="M8 7c2.5-.8 5.5-.8 8 0 2 .5 3.5 1.2 4.5 2 1.2 3 1.8 6 1.5 9-1.200 1-2.500 1.600-4 2l-1-2M8 7C6 7.500 4.500 8.200 3.500 9 2.300 12 1.700 15 2 18c1.200 1 2.500 1.600 4 2l1-2M7.500 16c3 1 6 1 9 0"/><circle cx="9" cy="12.500" r="1"/><circle cx="15" cy="12.500" r="1"/></svg></a>
     <a href="#" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch"><svg viewBox="0 0 24 24"><path d="M4 3h17v11l-4 4h-4l-3 3v-3H5zM12 8v4M16.500 8v4"/></svg></a>
-    <a href="#" target="_blank" rel="noopener" aria-label="OnlyFans" title="OnlyFans"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="5.5"/><path d="M16 6v12M16 6h5M16 12h4"/></svg></a>
   </nav>
   <p class="copy">© 2026 elfk.it · twaryna LIVE</p>
-  <p class="basement"><button type="button" class="rofl" id="secret-btn" aria-haspopup="dialog" aria-controls="secret-dlg"><span>хтивки від тваринки</span> <i>18+</i></button></p>
+  <p class="made">Зроблено з <span class="heart" role="img" aria-label="любов’ю">♥&#xFE0E;</span> для всіх тваринок</p>
+  <p class="basement"><button type="button" class="rofl" id="secret-btn" aria-haspopup="dialog" aria-controls="secret-dlg" hidden><span>хтивки від тваринки</span> <i>18+</i></button></p>
   </footer>
 </div>
 
@@ -462,13 +468,12 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
 </dialog>
 
 <!-- ===== РОФЛ-ПАСХАЛКА: кнопка «хтивки від тваринки» лежить у підвалі сайту (під копірайтом); тут — вікно з картинкою.
-     ЗМІНИТИ: картинку (файл secret.webp поруч з index.html, або SECRET_IMG у скрипті) і посилання кнопки «Перейти» (href у #secret-go;
-     якщо там "#", скрипт візьме посилання з іконки OnlyFans, коли ти його вставиш). ===== -->
+     ЗМІНИТИ: картинку (файл secret.webp поруч з index.html, або SECRET_IMG у скрипті) і посилання кнопки «Перейти» (href у #secret-go). ===== -->
 <dialog id="secret-dlg" aria-labelledby="sec-h">
   <button type="button" class="x" id="xs" aria-label="Закрити">✕</button>
   <h2 id="sec-h">// ХТИВКИ ВІД ТВАРИНКИ <span class="age">18+</span></h2>
   <img id="secret-img" alt="Секретна картинка" decoding="async">
-  <a class="cta" id="secret-go" href="#" target="_blank" rel="noopener noreferrer" aria-label="Перейти (мені 18+) — відкрити у новій вкладці">Перейти (мені 18+)</a>
+  <a class="cta" id="secret-go" href="#" target="_blank" rel="noopener noreferrer" aria-label="Перейти в світ Содому й Гоморри — відкрити у новій вкладці">Перейти в світ Содому й Гоморри</a>
 </dialog>
 
 <!-- ===== ПАСХАЛКА: котик. Натисни — секретний режим + музика ===== -->
@@ -482,9 +487,9 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
       <ellipse class="fill" cx="50" cy="52" rx="24" ry="20"/>
       <path class="fill hat" d="M30 43C32 27 43 13 67 5C62 19 66 32 70 43Z"/><circle class="fill hat" cx="67" cy="6" r="4.2"/>
       <path d="M28 44Q50 48 72 44" fill="none" stroke="#c58cff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
-      <ellipse class="eye" cx="40" cy="52" rx="5" ry="5.500"/><ellipse class="eye" cx="60" cy="52" rx="5" ry="5.500"/>
-      <ellipse class="slit" cx="40" cy="52" rx="1.300" ry="4.500"/><ellipse class="slit" cx="60" cy="52" rx="1.300" ry="4.500"/>
-      <path d="M48 60h4l-2 2.500z" fill="#9d00ff" opacity=".7"/>
+      <ellipse class="eye" cx="40" cy="52" rx="5" ry="5.5"/><ellipse class="eye" cx="60" cy="52" rx="5" ry="5.5"/>
+      <ellipse class="slit" cx="40" cy="52" rx="1.3" ry="4.5"/><ellipse class="slit" cx="60" cy="52" rx="1.3" ry="4.5"/>
+      <path d="M48 60h4l-2 2.5z" fill="#9d00ff" opacity=".7"/>
       <path d="M38 62 20 59M38 65 20 68M62 62 80 59M62 65 80 68" fill="none" stroke="#c58cff" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
     </g>
   </svg>
@@ -562,14 +567,25 @@ let introDone = false, hatched = false, purred = false,
 const PURR_URL = 'purr.mp3', PURR_SECONDS = 5;
 /* ГОЛОСОВЕ ПРИВІТАННЯ: запиши свій голос (напр. «Twaryna вітає вас на порталі ельф-кіт», 2–4 с) і поклади файл greeting.mp3
    поруч з index.html. Звучить разом із муркотінням у момент входу на сайт (муркотіння тихішає вдвічі, щоб було чути голос).
-   GREET_URL = '' — без привітання. */
-const GREET_URL = 'greeting.mp3';
+   GREET_SECONDS — довжина запису (5 с), GREET_FADE — скільки секунд наприкінці голос плавно затихає. GREET_URL = '' — без привітання. */
+const GREET_URL = 'greeting.mp3', GREET_SECONDS = 5, GREET_FADE = .8;
 let greeted = false;
+function fadeOut(a, ms){                                          // плавне затухання гучності до нуля, потім пауза
+  const v0 = a.volume, t0 = performance.now();
+  const f = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    a.volume = v0 * (1 - k);
+    if (k >= 1){ clearInterval(f); a.pause(); }
+  }, 40);
+}
 function purr(){
   if (purred) return; purred = true;
   if (GREET_URL && !greeted){
     greeted = true;
-    try { const g = new Audio(GREET_URL); g.volume = vol; g.play().catch(() => { greeted = false; }); } catch (e) {}
+    try {
+      const g = new Audio(GREET_URL); g.volume = vol; g.play().catch(() => { greeted = false; });
+      setTimeout(() => fadeOut(g, GREET_FADE * 1000), (GREET_SECONDS - GREET_FADE) * 1000);      // голос плавно затихає наприкінці
+    } catch (e) {}
   }
   if (!PURR_URL) return;
   try {
@@ -622,6 +638,7 @@ setTimeout(() => {                                                // підка�
 
 cat.addEventListener('click', () => {
   if (boomed) return;
+  hearts();
   on = !on;
   document.body.classList.toggle('secret', on);
   cat.setAttribute('aria-pressed', on);
@@ -638,6 +655,21 @@ function spawnElf(){
   e.style.animationDuration = (4 + Math.random() * 5) + 's,.45s';
   e.addEventListener('animationend', () => e.remove());
   document.body.appendChild(e);
+}
+
+function hearts(){                                                // клік на ельф-котика: від нього летять сердечки
+  if (REDUCE) return;
+  const r = cat.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height * .25;
+  const cols = ['#ff3b4e', '#ff6fae', '#ff8fb8', '#ff5470', '#c084fc'];
+  for (let i = 0; i < 12; i++){
+    const e = document.createElement('i'); e.className = 'lh'; e.textContent = '♥\uFE0E'; e.style.color = cols[i % cols.length];
+    e.style.left = x0 + 'px'; e.style.top = y0 + 'px'; e.style.fontSize = 14 + Math.random() * 16 + 'px';
+    document.body.appendChild(e);
+    const dx = (Math.random() - .5) * 170, dy = -(70 + Math.random() * 150), rot = (Math.random() - .5) * 60;
+    const at = (k, sc, rt) => 'translate(calc(-50% + ' + dx * k + 'px),calc(-50% + ' + dy * k + 'px)) scale(' + sc + ') rotate(' + rt + 'deg)';
+    e.animate([{transform: at(0, .4, 0), opacity: 1}, {transform: at(.55, 1.1, rot * .6), opacity: 1, offset: .5}, {transform: at(1, .8, rot), opacity: 0}],
+      {duration: 1100 + Math.random() * 700, delay: Math.random() * 150, easing: 'ease-out', fill: 'forwards'}).onfinish = () => e.remove();
+  }
 }
 
 function frame(t){
@@ -695,7 +727,7 @@ function explode(){
   boomed = true; boomSound();
   $('flash').classList.add('go'); document.body.classList.add('boom');
   const x0 = innerWidth / 2, y0 = innerHeight / 2, far = Math.hypot(x0, y0);
-  document.querySelectorAll('.avatar,.glitch,.sub,.badge,.cell,.sep,.actions .cta,.vol,.jump,.sec,.lead,.steps li,.list li,.disc p,.socials a,.copy,.cat').forEach(el => {
+  document.querySelectorAll('.avatar,.glitch,.sub,.badge,.cell,.sep,.actions .cta,.vol,.jump,.sec,.lead,.steps li,.list li,.disc p,.socials a,.copy,.made,.cat').forEach(el => {
     const r = el.getBoundingClientRect(); if (!r.width) return;                   // кожен елемент летить від центру екрана, найближчі — першими
     const ex = r.left + r.width / 2 - x0, ey = r.top + r.height / 2 - y0, d = Math.hypot(ex, ey);
     const a = Math.atan2(ey, ex) + (Math.random() - .5) * .9, run = far * (1.1 + Math.random() * .9), rot = (Math.random() - .5) * 1260;
@@ -755,12 +787,11 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
 })();
 
 /* ======================= РОФЛ-ПАСХАЛКА: «хтивки від тваринки» =======================
-   Кнопка живе в підвалі сайту. SECRET_ONLY_AFTER_CAT = true — кнопка з'явиться лише після того, як ельф-котика ввімкнули й вимкнули.
+   Кнопка живе в підвалі сайту й з'являється лише після того, як ельф-котика ввімкнули й вимкнули (SECRET_ONLY_AFTER_CAT = false — показувати завжди).
    SECRET_IMG — картинка у вікні (підвантажується лише при відкритті). */
-const SECRET_IMG = 'secret.webp', SECRET_ONLY_AFTER_CAT = false;
-const sbtn = $('secret-btn'), sdlg = $('secret-dlg'), simg = $('secret-img'), sgo = $('secret-go'), sof = document.querySelector('.socials a[aria-label="OnlyFans"]');
-if (sof && /^https?:\/\//.test(sof.getAttribute('href') || '') && sgo.getAttribute('href') === '#') sgo.href = sof.getAttribute('href');
-if (SECRET_ONLY_AFTER_CAT) sbtn.hidden = true;
+const SECRET_IMG = 'secret.webp', SECRET_ONLY_AFTER_CAT = true;
+const sbtn = $('secret-btn'), sdlg = $('secret-dlg'), simg = $('secret-img'), sgo = $('secret-go');
+sbtn.hidden = SECRET_ONLY_AFTER_CAT;
 simg.addEventListener('error', () => { simg.style.display = 'none'; });         // немає картинки — показуємо тільки кнопку
 sbtn.addEventListener('click', () => { if (!simg.getAttribute('src')) simg.src = SECRET_IMG; sdlg.showModal(); });
 $('xs').addEventListener('click', () => sdlg.close());
