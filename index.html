@@ -432,9 +432,16 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
     <a href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
     <a href="#" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24"><path d="M8 7c2.5-.8 5.5-.8 8 0 2 .5 3.5 1.2 4.5 2 1.2 3 1.8 6 1.5 9-1.200 1-2.500 1.600-4 2l-1-2M8 7C6 7.500 4.500 8.200 3.500 9 2.300 12 1.700 15 2 18c1.200 1 2.500 1.600 4 2l1-2M7.500 16c3 1 6 1 9 0"/><circle cx="9" cy="12.500" r="1"/><circle cx="15" cy="12.500" r="1"/></svg></a>
     <a href="#" target="_blank" rel="noopener" aria-label="Twitch" title="Twitch"><svg viewBox="0 0 24 24"><path d="M4 3h17v11l-4 4h-4l-3 3v-3H5zM12 8v4M16.500 8v4"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24"><path d="M5 4h3.5L19 20h-3.5z"/><path d="M5 20l6.2-7.1M12.8 11.1L19 4"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Patreon" title="Patreon"><svg viewBox="0 0 24 24"><path d="M5 4v16"/><circle cx="14.5" cy="9.5" r="5.5"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="7.5" ry="5.5"/><circle cx="4.3" cy="11.8" r="1.6"/><circle cx="19.7" cy="11.8" r="1.6"/><circle cx="9.2" cy="13.5" r=".9"/><circle cx="14.8" cy="13.5" r=".9"/><path d="M9.3 16.6c1.5 1 4 1 5.4 0M12 8.5l1.2-4.2 3.8.9"/><circle cx="18" cy="5.3" r="1.3"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Kick" title="Kick"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 12.5L16 4M10.5 11.5L17 20"/></svg></a>
+    <a href="#" target="_blank" rel="noopener" aria-label="OnlyFans" title="OnlyFans"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="5.5"/><path d="M16 6v12M16 6h5M16 12h4"/></svg></a>
   </nav>
   <p class="copy">© 2026 elfk.it · twaryna LIVE</p>
-  <p class="made">Зроблено з <span class="heart" role="img" aria-label="любов’ю">♥&#xFE0E;</span> для всіх тваринок</p>
+  <p class="made">Зроблено з <span class="heart" role="img" aria-label="любов’ю">♥&#xFE0E;</span> до всіх тваринок</p>
   <p class="basement"><button type="button" class="rofl" id="secret-btn" aria-haspopup="dialog" aria-controls="secret-dlg" hidden><span>хтивки від тваринки</span> <i>18+</i></button></p>
   </footer>
 </div>
@@ -468,7 +475,8 @@ body.secret .avatar{animation:ajit2 .22s steps(1) infinite}
 </dialog>
 
 <!-- ===== РОФЛ-ПАСХАЛКА: кнопка «хтивки від тваринки» лежить у підвалі сайту (під копірайтом); тут — вікно з картинкою.
-     ЗМІНИТИ: картинку (файл secret.webp поруч з index.html, або SECRET_IMG у скрипті) і посилання кнопки «Перейти» (href у #secret-go). ===== -->
+     ЗМІНИТИ: картинку (файл secret.webp поруч з index.html, або SECRET_IMG у скрипті) і посилання кнопки «Перейти» (href у #secret-go;
+     якщо там "#", скрипт візьме посилання з іконки OnlyFans, коли ти його вставиш). ===== -->
 <dialog id="secret-dlg" aria-labelledby="sec-h">
   <button type="button" class="x" id="xs" aria-label="Закрити">✕</button>
   <h2 id="sec-h">// ХТИВКИ ВІД ТВАРИНКИ <span class="age">18+</span></h2>
@@ -790,7 +798,8 @@ document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', 
    Кнопка живе в підвалі сайту й з'являється лише після того, як ельф-котика ввімкнули й вимкнули (SECRET_ONLY_AFTER_CAT = false — показувати завжди).
    SECRET_IMG — картинка у вікні (підвантажується лише при відкритті). */
 const SECRET_IMG = 'secret.webp', SECRET_ONLY_AFTER_CAT = true;
-const sbtn = $('secret-btn'), sdlg = $('secret-dlg'), simg = $('secret-img'), sgo = $('secret-go');
+const sbtn = $('secret-btn'), sdlg = $('secret-dlg'), simg = $('secret-img'), sgo = $('secret-go'), sof = document.querySelector('.socials a[aria-label="OnlyFans"]');
+if (sof && /^https?:\/\//.test(sof.getAttribute('href') || '') && sgo.getAttribute('href') === '#') sgo.href = sof.getAttribute('href');
 sbtn.hidden = SECRET_ONLY_AFTER_CAT;
 simg.addEventListener('error', () => { simg.style.display = 'none'; });         // немає картинки — показуємо тільки кнопку
 sbtn.addEventListener('click', () => { if (!simg.getAttribute('src')) simg.src = SECRET_IMG; sdlg.showModal(); });
